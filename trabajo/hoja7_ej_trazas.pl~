@@ -1,0 +1,62 @@
+%ej1
+qq([]).
+qq([X|[X|L]]:-qq(L).
+
+%ej2
+long([],0).
+long([X|Xs],L):-long(Xs,L), L is L + 1.
+
+%ej3
+pp([ ],[ ]).
+pp([X|L],[Y|M]):-pp(L,M), X is 2 * Y.
+
+%ej4
+p([X],X).
+p([X|L],Y):-p(L,Y).
+q([X,X]).
+
+%ej5
+aa([X|Y],Z,[X|T]):-aa(Z,Y,T).
+aa([ ],X,X).
+cc(X):-r(Y,Y), X is 2 * Y.
+p(1,X):-q(X,X).
+p(X,3):-r(Y,3).
+q(2,1).
+r(2,2).
+r(2,3).
+
+%ej6
+p(X,[ ],0).
+p(X,[X|Y],N):-p(X,Y,M),
+    N is M+1.
+q(X,X).
+r(X,Y):-q(X,Y).
+r(1,2).
+s(2).
+s(1).
+
+%ej7
+p([ ],[ ],0).
+p([X|Xs],[Y|Ys],Z):-p(Xs,Ys,R),
+    Z is (X*Y)+R.
+s([ ],[ ] ,[ ]).
+s([X|Xs],[Y|Ys],[R|Z]):- s(Xs,Ys,Z),
+    R is X+Y.
+q([X|Xs],[Y|Ys],R):-0 is X mod 2,
+    s(Xs,Ys,R).
+q([X|Xs],[Y|Ys],R):-1 is X mod 2,
+    p(Xs,Ys,R).
+
+
+%ej8
+pr([ ],1).
+pr([X|Xs],X * Pc) :- pr(Xs,Pc).
+st([Xs|X],X).
+dif([X,Y]) :- X \= Y.
+vocal(a).
+vocal(e).
+vocal(i).
+vocal(o).
+vocal(u).
+vocales([ ]).
+vocales([X|Xs]):-vocal(X),vocales(Xs).
